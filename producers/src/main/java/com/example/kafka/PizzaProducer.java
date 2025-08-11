@@ -83,13 +83,19 @@ public class PizzaProducer {
 
         Properties props = new Properties();
         // bootstrap.servers, key.serializer.class, value.serializer.class
-        props.setProperty("bootstrap.servers", "192.168.56.101:9092");
+//        props.setProperty("bootstrap.servers", "192.168.56.101:9092");
         props.setProperty(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "192.168.56.101:9092");
         props.setProperty(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
         props.setProperty(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+        // idempotence 는 꼭 명시해야하는 설정값으로 보인다.
+        props.setProperty(ProducerConfig.ENABLE_IDEMPOTENCE_CONFIG, "true");
+        // idempotence 가 안된다.(명시적으로 표시시 오류남)
+//        props.setProperty(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, "6");
+//        props.setProperty(ProducerConfig.ACKS_CONFIG, "0");
 
-        props.setProperty(ProducerConfig.BATCH_SIZE_CONFIG, "32000");
-        props.setProperty(ProducerConfig.LINGER_MS_CONFIG, "20");
+//        props.setProperty(ProducerConfig.DELIVERY_TIMEOUT_MS_CONFIG, "50000");
+//        props.setProperty(ProducerConfig.BATCH_SIZE_CONFIG, "32000");
+//        props.setProperty(ProducerConfig.LINGER_MS_CONFIG, "20");
 //        props.setProperty(ProducerConfig.ACKS_CONFIG, "0");
         // KafkaProducer object creation
         KafkaProducer<String, String> kafkaProducer = new KafkaProducer<String, String>(props);
